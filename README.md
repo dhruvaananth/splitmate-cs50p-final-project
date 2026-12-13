@@ -1,0 +1,15 @@
+
+SplitMate: Trip and Roommate Bill Splitter
+
+
+Video Demo: https://youtu.be/ECsVLoYaWKI
+
+
+Description:
+
+SplitMate is a command-line expense tracking and bill-splitting application built in Python for my CS50P Final Project. Whenever friends go on a trip or roommates share regular expenses like food, cab rides, or accommodation, figuring out who owes whom quickly gets confusing. This is especially true when different people pay for different bills and not everyone shares every expense. SplitMate solves this problem by saving shared expenses, calculating each person's exact net balance, finding the simplest way to settle all debts, and creating a clean PDF summary report to share with the group.
+The project sits in the main project folder and contains four files.
+The first file is project.py, which is the main Python program. Inside the main function, a numbered menu lets users add new expenses, view a neat table of past bills, check net balances and payment instructions, export a PDF summary named trip_settlement.pdf, or clear old records for a new trip. It also includes several helper functions. The validate_expense function cleans and checks user inputs using regular expressions so that amounts are valid positive numbers and names only use letters. It also checks that the category is Food, Travel, Stay, or Other, removes duplicate names if someone enters a name twice, and raises a ValueError if anything is typed wrong. The compute_net_balances function goes through all saved expenses, adds the full bill amount to the person who paid, and subtracts an equal share from everyone who split that bill. The generate_settlements function separates people who owe money from people who are owed money and matches them up step by step so everyone gets paid back in the fewest possible transfers. Finally, load_expenses and save_expense store the data inside expenses.csv using Python's csv module, while create_pdf_report uses the fpdf2 library to create a printable A4 report with the date, total spending, item list, and final payment plan.
+The second file is test_project.py, which holds the unit tests written for pytest. It tests validate_expense, compute_net_balances, and generate_settlements. These tests check normal valid inputs, automatic removal of duplicate names, error handling when bad numbers or blank titles are given, balance math across multiple bills, and cases where everyone is already settled at zero.
+The third file is requirements.txt, which lists fpdf2 and tabulate so anyone can install the required libraries easily using pip. The fourth file is README.md, which explains how the project works and why it was built this way.
+While building this program, I chose CSV storage over JSON or a database because CSV files are simple to inspect in any spreadsheet app. To avoid breaking CSV columns when multiple people share a bill, participant names are joined with a vertical bar symbol instead of commas. I also kept all input and print statements inside the main function so that the core math and validation functions stay pure and easy to test with pytest.
